@@ -1,0 +1,22 @@
+node_modules
+dist
+release
+.DS_Store
+*.log
+
+# HSE local/generated files
+node_modules/
+dist/
+release/
+.vite/
+backup_*/
+hse_*_patch/
+HSE_DEBUG_FILES/
+HSE_CURRENT_PRO_REVIEW/
+*.log
+*.tmp
+.env
+
+# Sensitive raw data files
+*.xlsx
+*.xls
