@@ -32,9 +32,26 @@ const defaultRolePermissions = {
   Viewer: ['display-hse', 'display-esg']
 };
 
+const PERMISSION_SCHEMA_VERSION = 2;
+
 export function initializeRolePermissions() {
   const db = loadDb();
-  db.rolePermissions = { ...defaultRolePermissions, ...(db.rolePermissions || {}) };
+  const existing = db.rolePermissions || {};
+  if (Number(db.permissionSchemaVersion || 0) < PERMISSION_SCHEMA_VERSION) {
+    db.rolePermissions = {
+      'HSE Officer': [...defaultRolePermissions['HSE Officer']],
+      'ESG Officer': [...defaultRolePermissions['ESG Officer']],
+      Manager: [...defaultRolePermissions.Manager],
+      Viewer: [...defaultRolePermissions.Viewer],
+    };
+    db.permissionSchemaVersion = PERMISSION_SCHEMA_VERSION;
+  } else {
+    db.rolePermissions = {
+      ...defaultRolePermissions,
+      ...existing,
+      Viewer: Array.isArray(existing.Viewer) ? existing.Viewer.filter((page) => ['display-hse', 'display-esg'].includes(page)) : [...defaultRolePermissions.Viewer],
+    };
+  }
   saveDb(db);
 }
 
@@ -44,7 +61,7 @@ export function canAccessPage(pageId, suppliedUser = null) {
   if (user.role === 'Admin') return true;
   const db = loadDb();
   const roleAllowed = db.rolePermissions?.[user.role] || [];
-  const userAllowed = user.allowedPages || [];
+  const userAllowed = user.role === 'Viewer' ? [] : (user.allowedPages || []);
   return roleAllowed.includes(pageId) || userAllowed.includes(pageId);
 }
 
@@ -58,7 +75,7 @@ export function updateUserAllowedPages(userId, pageIds) {
   const db = loadDb();
   const user = (db.users || []).find((u) => u.id === userId);
   if (user) {
-    user.allowedPages = Array.isArray(pageIds) ? pageIds : [];
+    user.allowedPages = user.role === 'Viewer' ? [] : (Array.isArray(pageIds) ? pageIds : []);
     saveDb(db);
   }
 }
@@ -71,6 +88,8 @@ export function getRolePermissions() {
 export function updateRolePermissions(role, pageIds) {
   const db = loadDb();
   if (!db.rolePermissions) db.rolePermissions = {};
-  db.rolePermissions[role] = Array.isArray(pageIds) ? pageIds : [];
+  db.rolePermissions[role] = role === 'Viewer'
+    ? (Array.isArray(pageIds) ? pageIds.filter((page) => ['display-hse', 'display-esg'].includes(page)) : [])
+    : (Array.isArray(pageIds) ? pageIds : []);
   saveDb(db);
 }

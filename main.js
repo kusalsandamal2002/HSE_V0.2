@@ -5,12 +5,12 @@ const isDev = !app.isPackaged;
 
 function createWindow() {
   const win = new BrowserWindow({
-    width: 1500,
-    height: 920,
+    width: 1600,
+    height: 950,
     minWidth: 1180,
     minHeight: 760,
-    title: 'HSE V0.2',
-    backgroundColor: '#f4f7fb',
+    title: 'HSE V0.3.2',
+    backgroundColor: '#03101c',
     webPreferences: {
       contextIsolation: true,
       nodeIntegration: false

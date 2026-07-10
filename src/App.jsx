@@ -14,6 +14,7 @@ import CorrectiveActionEntry from './pages/CorrectiveActionEntry.jsx';
 import NearMissEntry from './pages/NearMissEntry.jsx';
 import WorkingHoursEntry from './pages/WorkingHoursEntry.jsx';
 import MedicalExpenseEntry from './pages/MedicalExpenseEntry.jsx';
+import DataCompletionCenter from './pages/DataCompletionCenter.jsx';
 import DisplayHSE from './pages/display/DisplayHSE.jsx';
 import DisplayESG from './pages/display/DisplayESG.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
@@ -52,6 +53,7 @@ const navGroups = [
   { title: 'Admin', items: [
     { id: 'user-management', label: 'User Management' },
     { id: 'role-permissions', label: 'Role Permissions' },
+    { id: 'data-completion', label: 'Data Completion Center' },
     { id: 'settings', label: 'Company Settings' }
   ]}
 ];
@@ -224,10 +226,11 @@ export default function App() {
     'near-miss-records': <RecordsPage tableName="nearMiss" refreshKey={refreshKey} onChanged={handleChanged} />,
     'working-hours-records': <RecordsPage tableName="workingHours" refreshKey={refreshKey} onChanged={handleChanged} />,
     'medical-expense-records': <RecordsPage tableName="medicalExpenses" refreshKey={refreshKey} onChanged={handleChanged} />,
-    'display-hse': <DisplayHSE db={dbSnapshot} refreshKey={refreshKey} presentationMode={presentationMode} onTogglePresentation={togglePresentationMode} />,
+    'display-hse': <DisplayHSE db={dbSnapshot} refreshKey={refreshKey} presentationMode={presentationMode} onTogglePresentation={togglePresentationMode} onNavigate={navigateTo} />,
     'display-esg': <DisplayESG db={dbSnapshot} refreshKey={refreshKey} presentationMode={presentationMode} onTogglePresentation={togglePresentationMode} />,
     'user-management': <UserManagement />,
     'role-permissions': <RolePermissions />,
+    'data-completion': <DataCompletionCenter onChanged={handleChanged} onNavigate={navigateTo} />,
     settings: <SettingsPage onChanged={handleChanged} />
   };
 
@@ -247,7 +250,7 @@ export default function App() {
           ))}
         </nav>
         <div className="sidebar-user-panel">
-          <span className="sidebar-app-version">HSE V0.2.5</span>
+          <span className="sidebar-app-version">HSE V0.3.2</span>
           <div className="sidebar-user-name">{currentUser?.fullName || currentUser?.username || 'User'}</div>
           <div className="sidebar-user-role">{currentUser?.role?.name || currentUser?.role || 'Viewer'}</div>
           <button className="sidebar-logout-btn" onClick={handleLogout}>Logout</button>

@@ -1,7 +1,7 @@
 {
-  "name": "hse-v0-2",
-  "version": "0.2.5",
-  "description": "Professional HSE and ESG desktop app - factory ready review build",
+  "name": "hse-v0-3",
+  "version": "0.3.2",
+  "description": "Professional factory HSE and ESG desktop application with top-management decision dashboard",
   "main": "main.js",
   "private": true,
   "scripts": {
@@ -18,8 +18,8 @@
     "recharts": "^3.9.2"
   },
   "build": {
-    "appId": "com.kusal.hse.v02",
-    "productName": "HSE V0.2",
+    "appId": "com.kusal.hse.v032",
+    "productName": "HSE V0.3.2",
     "directories": {
       "output": "release"
     },

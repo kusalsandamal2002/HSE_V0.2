@@ -11,15 +11,18 @@ const initialDb = {
   medicalExpenses: [],
   excelSourceSummary: null,
   excelSeedVersion: null,
+  dataSchemaVersion: '0.3.2',
+  auditLog: [],
   users: [],
   currentUser: null,
   rolePermissions: null, // Will be initialized by permissionService
   settings: {
     companyName: 'LAUGFS Corporation (Rubber) Limited',
     siteName: 'Miriswaththa, Millewa, Horana, Sri Lanka',
-    version: '0.2.5',
+    version: '0.3.2',
     databaseMode: 'Temporary Browser Local DB',
-    preparedBy: 'HSE Team'
+    preparedBy: 'HSE Team',
+    hseTargets: { year: new Date().getFullYear(), trir: '', ltifr: '', lostHours: '', observationClosure: '', trainingHours: '', openCapa: '', medicalCost: '' }
   }
 };
 
@@ -31,21 +34,65 @@ function safeParse(raw) {
   }
 }
 
+function standardRiskLevel(score) {
+  const value = Number(score || 0);
+  if (value >= 17) return 'Critical';
+  if (value >= 10) return 'High';
+  if (value >= 5) return 'Medium';
+  if (value >= 1) return 'Low';
+  return 'Not Rated';
+}
+
+function explicitLti(record) {
+  const booleanValue = record?.isLti ?? record?.lostTimeCase ?? record?.lti;
+  if (typeof booleanValue === 'boolean') return booleanValue;
+  const direct = String(booleanValue ?? '').toLowerCase();
+  if (['yes', 'true', '1', 'lti', 'lost time injury'].includes(direct)) return true;
+  const classification = String(record?.lostTimeClassification ?? record?.caseClassification ?? '').toLowerCase();
+  return classification.includes('lost time injury') || /\blti\b/.test(classification) || classification.includes('days away case');
+}
+
+function upgradeDbObject(source) {
+  const next = {
+    ...JSON.parse(JSON.stringify(initialDb)),
+    ...(source || {}),
+    settings: {
+      ...initialDb.settings,
+      ...((source || {}).settings || (source || {}).appSettings || {}),
+      hseTargets: {
+        ...initialDb.settings.hseTargets,
+        ...(((source || {}).settings || {}).hseTargets || {})
+      }
+    }
+  };
+  let changed = next.dataSchemaVersion !== '0.3.2' || next.settings.version !== '0.3.2';
+  next.accidents = (Array.isArray(next.accidents) ? next.accidents : []).map((record) => {
+    const normalized = normalizeRecord('accidents', record);
+    if (normalized.riskLevel !== record.riskLevel || normalized.isLti !== record.isLti) changed = true;
+    return normalized;
+  });
+  next.correctiveActions = (Array.isArray(next.correctiveActions) ? next.correctiveActions : []).map((record) => normalizeRecord('correctiveActions', record));
+  next.nearMiss = (Array.isArray(next.nearMiss) ? next.nearMiss : []).map((record) => normalizeRecord('nearMiss', record));
+  next.trainings = (Array.isArray(next.trainings) ? next.trainings : []).map((record) => normalizeRecord('trainings', record));
+  next.workingHours = (Array.isArray(next.workingHours) ? next.workingHours : []).map((record) => normalizeRecord('workingHours', record));
+  next.medicalExpenses = (Array.isArray(next.medicalExpenses) ? next.medicalExpenses : []).map((record) => normalizeRecord('medicalExpenses', record));
+  next.dataSchemaVersion = '0.3.2';
+  next.settings.version = '0.3.2';
+  next.auditLog = Array.isArray(next.auditLog) ? next.auditLog : [];
+  return { next, changed };
+}
+
 export function loadDb() {
   const raw = localStorage.getItem(DB_KEY);
   if (!raw) {
     localStorage.setItem(DB_KEY, JSON.stringify(initialDb));
     return JSON.parse(JSON.stringify(initialDb));
   }
-
   const parsed = safeParse(raw);
   if (!parsed) return JSON.parse(JSON.stringify(initialDb));
-
-  return {
-    ...JSON.parse(JSON.stringify(initialDb)),
-    ...parsed,
-    settings: { ...initialDb.settings, ...(parsed.settings || parsed.appSettings || {}) }
-  };
+  const { next, changed } = upgradeDbObject(parsed);
+  if (changed) localStorage.setItem(DB_KEY, JSON.stringify(next));
+  return next;
 }
 
 export function saveDb(db) {
@@ -77,14 +124,46 @@ function normalizeRecord(tableName, record) {
   if (tableName === 'accidents') {
     const lost = Number(next.lostHours ?? next.lostTimeHours ?? next.lostTime ?? 0) || 0;
     const medical = Number(next.medicalExpense ?? next.medicalExpenseAmount ?? next.medicalExpenseLKR ?? next.medicalCost ?? 0) || 0;
+    const calculatedScore = Number(next.riskScore || 0) || (Number(next.severity || 0) * Number(next.likelihood || 0));
+    const calculatedLevel = standardRiskLevel(calculatedScore);
     next.lostHours = lost;
     next.lostTimeHours = lost;
     next.medicalExpense = medical;
     next.medicalExpenseAmount = medical;
+    next.riskScore = calculatedScore;
+    if (next.riskLevel && next.riskLevel !== calculatedLevel && !next.legacyRiskLevel) next.legacyRiskLevel = next.riskLevel;
+    next.riskLevel = calculatedLevel;
+    next.calculatedRiskLevel = calculatedLevel;
+    next.isLti = explicitLti(next);
+    if (!next.lostTimeClassification) next.lostTimeClassification = next.isLti ? 'Lost Time Injury (LTI)' : 'Not an LTI';
     if (next.accidentDate && !next.year) {
       const d = new Date(next.accidentDate);
       if (!Number.isNaN(d.getTime())) { next.year = d.getFullYear(); next.month = d.getMonth() + 1; }
     }
+  }
+  if (tableName === 'nearMiss') {
+    const reported = Number(next.totalReported ?? 0) || 0;
+    const completed = Number(next.completed ?? 0) || 0;
+    const pending = Number(next.pending ?? 0) || 0;
+    const unclassified = Math.max(0, Number(next.unclassified ?? next.statusUnassigned ?? (reported - completed - pending)) || 0);
+    next.unclassified = unclassified;
+    next.statusUnassigned = unclassified;
+    next.reconciliationStatus = reported === completed + pending + unclassified ? 'Reconciled' : 'Check totals';
+  }
+  if (tableName === 'trainings') {
+    const hours = Number(next.trainingHours ?? next.hours ?? 0) || 0;
+    next.trainingHours = hours;
+    next.hours = hours;
+    next.durationStatus = hours > 0 ? 'Complete' : 'Missing';
+  }
+  if (tableName === 'correctiveActions') {
+    const source = String(next.sourceModule || '').toLowerCase();
+    const id = String(next.sourceRecordId || next.caseId || next.actionId || '').toLowerCase();
+    const description = String(next.actionDescription || '').toLowerCase();
+    const remarks = String(next.remarks || '').toLowerCase();
+    next.actionClass = source.includes('near miss') && (id.startsWith('nm-') || id.startsWith('nma-')) && (description.includes('reported near miss') || remarks.includes('hse team'))
+      ? 'Observation Summary'
+      : 'Individual CAPA';
   }
   if (tableName === 'medicalExpenses') {
     const amount = Number(next.amountLkr ?? next.amountLKR ?? next.amount ?? next.medicalExpenseAmount ?? 0) || 0;
@@ -97,6 +176,19 @@ function normalizeRecord(tableName, record) {
     next.totalWorkingHours = wh;
   }
   return next;
+}
+
+function appendAudit(db, action, tableName, recordId, details = {}) {
+  const entry = {
+    id: `audit_${Date.now()}_${Math.random().toString(16).slice(2)}`,
+    timestamp: new Date().toISOString(),
+    action,
+    tableName,
+    recordId: recordId || '',
+    user: db.currentUser?.username || 'system',
+    details
+  };
+  db.auditLog = [entry, ...(Array.isArray(db.auditLog) ? db.auditLog : [])].slice(0, 5000);
 }
 
 export function saveRecord(tableName, record) {
@@ -116,6 +208,7 @@ export function saveRecord(tableName, record) {
   else current.unshift(preparedRecord);
 
   db[tableName] = current;
+  appendAudit(db, index >= 0 ? 'UPDATE' : 'CREATE', tableName, preparedRecord.id, { code: preparedRecord.caseId || preparedRecord.actionId || preparedRecord.trainingId || preparedRecord.nearMissId || preparedRecord.workingHourId || preparedRecord.expenseId || '' });
   saveDb(db);
   return preparedRecord;
 }
@@ -123,6 +216,7 @@ export function saveRecord(tableName, record) {
 export function deleteRecord(tableName, id) {
   const db = loadDb();
   db[tableName] = getRecords(tableName).filter((item) => item.id !== id);
+  appendAudit(db, 'DELETE', tableName, id);
   saveDb(db);
 }
 
@@ -134,7 +228,8 @@ export function clearTable(tableName) {
 
 export function updateSettings(settings) {
   const db = loadDb();
-  db.settings = { ...db.settings, ...settings };
+  db.settings = { ...db.settings, ...settings, version: '0.3.2' };
+  appendAudit(db, 'UPDATE_SETTINGS', 'settings', 'settings');
   saveDb(db);
   return db.settings;
 }
@@ -151,7 +246,7 @@ export function exportTableCsv(tableName) {
 
 export function exportFullBackup() {
   const db = loadDb();
-  downloadFile(`hse_v0_2_backup_${todayString()}.json`, JSON.stringify(db, null, 2), 'application/json');
+  downloadFile(`hse_v0_3_2_backup_${todayString()}.json`, JSON.stringify(db, null, 2), 'application/json');
 }
 
 function downloadFile(filename, content, type) {

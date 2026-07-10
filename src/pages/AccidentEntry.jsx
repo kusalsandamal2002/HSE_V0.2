@@ -51,6 +51,8 @@ const blankForm = {
   treatmentLevel: 'First Aid',
   doctorHospital: '',
   lostTimeHours: '',
+  lostTimeClassification: 'Not an LTI',
+  daysAwayFromWork: '',
   restrictedWorkDays: '',
   medicalExpenseAmount: '',
   downtimeHours: '',
@@ -98,6 +100,8 @@ export default function AccidentEntry({ onSaved }) {
     if (!form.accidentDate) nextErrors.push('Accident date is required.');
     if (!form.employeeName.trim()) nextErrors.push('Employee name is required.');
     if (!form.accidentDescription.trim()) nextErrors.push('What happened / incident description is required.');
+    if (form.lostTimeClassification === 'Lost Time Injury (LTI)' && String(form.recordability).toLowerCase().includes('non-recordable')) nextErrors.push('An LTI cannot be classified as Non-recordable. Update Recordability first.');
+    if (form.lostTimeClassification === 'Lost Time Injury (LTI)' && Number(form.daysAwayFromWork || 0) <= 0) nextErrors.push('Days away from work is required for an LTI.');
     if (!form.correctiveAction.trim()) nextErrors.push('Corrective action is required.');
     if (!form.actionOwner.trim()) nextErrors.push('Action owner is required.');
     if (!form.targetDate) nextErrors.push('Target date is required.');
@@ -117,7 +121,9 @@ export default function AccidentEntry({ onSaved }) {
       month: dateObj.getMonth() + 1,
       riskScore: risk.score,
       riskLevel: risk.level,
-      riskAction: getActionPriority(risk.level)
+      riskAction: getActionPriority(risk.level),
+      isLti: form.lostTimeClassification === 'Lost Time Injury (LTI)',
+      calculatedRiskLevel: risk.level
     };
 
     const saved = saveRecord('accidents', prepared);
@@ -251,6 +257,15 @@ export default function AccidentEntry({ onSaved }) {
             </Field>
             <Field label="Lost Time Hours">
               <input type="number" min="0" step="0.25" value={form.lostTimeHours} placeholder="0" onChange={(e) => setValue('lostTimeHours', e.target.value)} />
+            </Field>
+            <Field label="Lost Time Classification">
+              <select value={form.lostTimeClassification} onChange={(e) => setValue('lostTimeClassification', e.target.value)}>
+                <option>Not an LTI</option>
+                <option>Lost Time Injury (LTI)</option>
+              </select>
+            </Field>
+            <Field label="Days Away From Work">
+              <input type="number" min="0" step="1" value={form.daysAwayFromWork} placeholder="0" onChange={(e) => setValue('daysAwayFromWork', e.target.value)} />
             </Field>
             <Field label="Restricted Work Days">
               <input type="number" min="0" value={form.restrictedWorkDays} placeholder="0" onChange={(e) => setValue('restrictedWorkDays', e.target.value)} />

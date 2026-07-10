@@ -15,6 +15,7 @@ const blankAction = {
   caStatus: 'Open',
   verificationStatus: 'Pending',
   closedDate: '',
+  evidenceRef: '',
   remarks: ''
 };
 
@@ -40,6 +41,7 @@ export default function CorrectiveActionEntry({ onSaved }) {
     if (!form.actionOwner.trim()) nextErrors.push('Action owner is required.');
     if (!form.targetDate) nextErrors.push('Target date is required.');
     if (form.caStatus === 'Closed' && !form.closedDate) nextErrors.push('Closed date is required when status is Closed.');
+    if ((form.caStatus === 'Closed' || form.verificationStatus === 'Verified') && !form.evidenceRef.trim()) nextErrors.push('Evidence reference is required for closed or verified actions.');
     setErrors(nextErrors);
     return nextErrors.length === 0;
   };
@@ -139,6 +141,9 @@ export default function CorrectiveActionEntry({ onSaved }) {
             </Field>
             <Field label="Closed Date">
               <input type="date" value={form.closedDate} onChange={(e) => setValue('closedDate', e.target.value)} />
+            </Field>
+            <Field label="Evidence Reference" span={2}>
+              <input value={form.evidenceRef} placeholder="Photo / report / work order / verification reference" onChange={(e) => setValue('evidenceRef', e.target.value)} />
             </Field>
             <Field label="Remarks" span={2}>
               <textarea value={form.remarks} placeholder="Verification notes or update logs" onChange={(e) => setValue('remarks', e.target.value)} />
