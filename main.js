@@ -9,7 +9,7 @@ function createWindow() {
     height: 950,
     minWidth: 1180,
     minHeight: 760,
-    title: 'HSE V0.3.2',
+    title: 'HSE V0.3.3',
     backgroundColor: '#03101c',
     webPreferences: {
       contextIsolation: true,

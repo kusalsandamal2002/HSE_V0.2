@@ -58,6 +58,107 @@ const CSS = `
 .hse-v3-quality{height:100%;display:grid;grid-template-columns:94px minmax(0,1fr);gap:10px;align-items:center}.hse-v3-quality-score{width:88px;height:88px;border-radius:50%;display:grid;place-items:center;position:relative}.hse-v3-quality-score:after{content:"";position:absolute;width:55px;height:55px;border-radius:50%;background:#071421}.hse-v3-quality-score b{position:relative;z-index:1;font-size:19px}.hse-v3-quality-list{display:grid;grid-template-rows:repeat(4,minmax(0,1fr)) 27px;gap:4px;min-height:0}.hse-v3-quality-row{display:grid;grid-template-columns:88px 1fr 32px;gap:5px;align-items:center;font-size:7px;min-height:0}.hse-v3-quality-row b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hse-v3-quality-row strong{text-align:right}.hse-v3-quality-list .hse-v3-action{height:27px;font-size:8px;padding:0 7px}
 .hse-v3-targets{height:100%;display:grid;align-content:center;gap:5px}.hse-v3-target-row{display:grid;grid-template-columns:1fr auto;gap:7px;align-items:center;padding:5px 7px;border:1px solid rgba(148,163,184,.14);border-radius:8px;background:rgba(255,255,255,.025);font-size:8px;cursor:help}.hse-v3-target-row b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.hse-v3-target-row span{text-align:right;font-weight:950}.hse-v3-coverage{height:100%;display:grid;align-content:center;gap:5px}.hse-v3-coverage-row{display:grid;grid-template-columns:1fr auto;gap:8px;font-size:8px;padding:4px 6px;border-bottom:1px solid rgba(148,163,184,.1)}.hse-v3-coverage-row b{color:#9fb3c7}.hse-v3-coverage-row span{color:#e5eff8;font-weight:900}
 .hse-v3-history-wrap{height:100%;display:grid;grid-template-rows:minmax(0,1fr) 15px;gap:3px}
+
+/* HSE V0.3.2 HEADER BANNER FIT FIX START */
+.hse-v3-brand{padding:4px 10px;gap:10px;align-items:center}
+.hse-v3-brand>div{height:100%;min-width:0;display:grid;grid-template-rows:auto auto auto;align-content:center;overflow:hidden}
+.hse-v3-logo{width:122px;height:44px}
+.hse-v3-logo img{max-width:106px;max-height:34px}
+.hse-v3-title{font-size:clamp(18px,1.7vw,28px);line-height:.92;letter-spacing:-.04em;overflow:hidden;text-overflow:ellipsis}
+.hse-v3-company{font-size:10.5px;line-height:1.02;margin-top:2px}
+.hse-v3-site{font-size:8.5px;line-height:1.02;margin-top:1px}
+.hse-v3-context{display:none!important}
+@media(max-width:1450px){.hse-v3-brand{padding:4px 8px;gap:8px}.hse-v3-logo{width:102px;height:40px}.hse-v3-logo img{max-width:90px;max-height:30px}.hse-v3-title{font-size:21px}.hse-v3-company{font-size:9.5px}.hse-v3-site{font-size:7.8px}}
+@media(max-height:820px){.hse-v3-brand{padding:3px 8px}.hse-v3-logo{width:98px;height:36px}.hse-v3-logo img{max-width:86px;max-height:27px}.hse-v3-title{font-size:19px;line-height:.9}.hse-v3-company{font-size:8.8px;margin-top:1px}.hse-v3-site{font-size:7.2px;margin-top:0}}
+/* HSE V0.3.2 HEADER BANNER FIT FIX END */
+
+
+/* HSE V0.3.2 TIME CARD FIT FIX START */
+.hse-v3-header{
+  grid-template-columns:minmax(500px,1.55fr) 235px minmax(380px,1fr);
+}
+.hse-v3-clock{
+  padding:4px 10px;
+  display:grid;
+  grid-template-rows:auto auto auto;
+  align-content:center;
+  gap:0;
+  min-width:0;
+  overflow:hidden;
+}
+.hse-v3-clock strong{
+  display:block;
+  font-size:10px;
+  line-height:1;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.hse-v3-clock b{
+  display:block;
+  color:#20d8d2;
+  font-size:19px;
+  line-height:.95;
+  margin-top:1px;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+.hse-v3-clock small{
+  display:grid;
+  grid-template-rows:auto auto;
+  gap:0;
+  min-width:0;
+  margin-top:3px;
+  color:#8da5bb;
+  font-size:7.7px;
+  line-height:1.02;
+  font-weight:800;
+  overflow:hidden;
+}
+.hse-v3-clock small span{
+  display:block;
+  min-width:0;
+  white-space:nowrap;
+  overflow:hidden;
+  text-overflow:ellipsis;
+}
+@media(max-width:1450px){
+  .hse-v3-header{
+    grid-template-columns:minmax(390px,1.35fr) 215px minmax(330px,1fr);
+  }
+  .hse-v3-clock{
+    padding:4px 8px;
+  }
+  .hse-v3-clock strong{
+    font-size:9px;
+  }
+  .hse-v3-clock b{
+    font-size:17px;
+  }
+  .hse-v3-clock small{
+    font-size:7px;
+  }
+}
+@media(max-height:820px){
+  .hse-v3-clock{
+    padding:3px 8px;
+  }
+  .hse-v3-clock strong{
+    font-size:8.5px;
+  }
+  .hse-v3-clock b{
+    font-size:16px;
+    line-height:.92;
+  }
+  .hse-v3-clock small{
+    margin-top:2px;
+    font-size:6.7px;
+    line-height:1;
+  }
+}
+/* HSE V0.3.2 TIME CARD FIT FIX END */
+
 `;
 
 function readDbFallback() {
@@ -335,7 +436,7 @@ function DisplayHSEInner({ db, presentationMode, onTogglePresentation, onNavigat
   const ltiRateText = model.kpis.ltifr == null ? 'N/A' : fixed(model.kpis.ltifr, 2);
   const closureText = model.kpis.observationClosureAllRate == null ? 'N/A' : `${fixed(model.kpis.observationClosureAllRate, 1)}%`;
 
-  return <main className={`hse-v3 ${presentationMode ? 'is-presenting' : ''}`}><style>{CSS}</style><header className="hse-v3-header"><div className="hse-v3-glass hse-v3-brand"><span className="hse-v3-logo"><img src={LOGO} alt="LAUGFS Rubber" /></span><div style={{ minWidth: 0 }}><h1 className="hse-v3-title">HSE <b>EXECUTIVE</b> COMMAND CENTER</h1><span className="hse-v3-company">LAUGFS Corporation (Rubber) Limited</span><span className="hse-v3-site">Factory: Miriswaththa, Millewa, Horana, Sri Lanka · V0.3.2</span><span className="hse-v3-context">{model.coverage.summary}</span></div></div><div className="hse-v3-glass hse-v3-clock"><strong>{now.toLocaleDateString([], { day: '2-digit', month: 'short', year: 'numeric' })}</strong><b>{now.toLocaleTimeString()}</b><small>{presentationMode ? 'Live presentation mode' : 'Management dashboard'} · {model.coverage.periodLabel}</small></div><div className="hse-v3-glass hse-v3-filters"><label><span>Year</span><select value={year} onChange={(event) => setYear(event.target.value)}><option value="All">All</option>{options.years.map((item) => <option key={item} value={item}>{item}</option>)}</select></label><label><span>Period</span><select value={period} onChange={(event) => setPeriod(event.target.value)}>{options.periods.map((item) => <option key={item}>{item}</option>)}</select></label><label><span>Department</span><select value={department} onChange={(event) => setDepartment(event.target.value)}><option>All Departments</option>{options.departments.map((item) => <option key={item}>{item}</option>)}</select></label></div></header><div className="hse-v3-toolbar"><div className="hse-v3-tabs">{VIEW_ORDER.map((item, index) => <button key={item} className={`hse-v3-tab ${view === item ? 'active' : ''}`} onClick={() => changeView(item)}>{index + 1}. {VIEW_LABELS[item]}</button>)}</div><div className="hse-v3-actions"><button className={`hse-v3-action ${autoRotate ? 'on' : ''}`} onClick={() => setAutoRotate((value) => !value)} title="Space toggles auto rotation in presentation mode">Auto {autoRotate && presentationMode ? `${seconds}s` : 'Off'}</button><button className="hse-v3-action" onClick={() => onNavigate?.('data-completion')}>Complete Data</button><button className="hse-v3-action" onClick={() => downloadSummary(model)}>Export Decision Pack</button><button className="hse-v3-action" onClick={() => window.print()}>Print / PDF</button>{onTogglePresentation && <button className="hse-v3-action primary" onClick={onTogglePresentation}>{presentationMode ? 'Exit Esc' : 'Full Screen Ctrl+F'}</button>}</div></div><section className="hse-v3-kpis"><Kpi label="Total Cases" value={model.kpis.totalCases} sub={`${model.kpis.firstAid} FA · ${model.kpis.medical} MTC`} color="#20d8d2" setTip={setTip} rows={[["Total cases", model.kpis.totalCases], ["First Aid", model.kpis.firstAid], ["Medical Treatment", model.kpis.medical], ["Recordable", model.kpis.recordable], ["Period", model.coverage.periodLabel]]} onClick={() => openDrill('All accident cases', model.source.accidents)} /><Kpi label="Recordable / TRIR" value={`${model.kpis.recordable} / ${rateText}`} sub={model.rateScope.available ? `${model.rateScope.scope} / 1M hrs` : 'N/A · exposure hours missing'} color="#a970ff" setTip={setTip} rows={[["Recordable cases", model.kpis.recordable], ["TRIR / 1M hrs", rateText], ["Rate scope", model.rateScope.scope], ["Reason", model.rateScope.reason]]} /><Kpi label="Approved LTI / LTIFR" value={`${model.kpis.ltiCases} / ${ltiRateText}`} sub="Explicit LTI classification only" color="#f8c93a" setTip={setTip} rows={[["Approved LTI cases", model.kpis.ltiCases], ["LTIFR / 1M hrs", ltiRateText], ["Lost hours (separate)", fixed(model.kpis.lostHours, 2)]]} /><Kpi label="Lost Hours" value={fixed(model.kpis.lostHours, 2)} sub={`Lost-hour rate ${model.kpis.lostHourRate == null ? 'N/A' : fixed(model.kpis.lostHourRate, 2)}`} color="#ff8a42" setTip={setTip} rows={[["Lost hours", fixed(model.kpis.lostHours, 2)], ["Lost-hour rate / 1M", model.kpis.lostHourRate == null ? 'N/A' : fixed(model.kpis.lostHourRate, 2)], ["Not used to infer LTI", 'Yes']]} /><Kpi label="Observations" value={compactNumber(model.kpis.observationReported)} sub={`${model.kpis.observationPending} pending · ${model.kpis.observationUnclassified} unclassified`} color="#20d8d2" setTip={setTip} onClick={() => openDrill('Near miss / unsafe summaries', model.source.nearMiss)} /><Kpi label="Open Incident CAPA" value={model.kpis.openCapa} sub={`${model.kpis.closedCapa} closed · ${fixed(model.kpis.targetDateCoverage, 0)}% due dates`} color={model.kpis.openCapa ? '#ff5570' : '#3ee9b3'} setTip={setTip} rows={[["Open incident CAPA", model.kpis.openCapa], ["Observation pending", model.kpis.observationPending], ["Monthly observation summary rows excluded", model.kpis.observationSummaryActions]]} onClick={() => openDrill('Incident corrective actions', model.source.incidentCapa)} /><Kpi label="Medical Cost" value={formatMoney(model.kpis.medicalCost, true)} sub={`${fixed(model.kpis.medicalAllocationRate, 1)}% department allocated`} color="#45c8ff" setTip={setTip} rows={[["Company total", formatMoney(model.kpis.medicalCost)], ["Department allocated", formatMoney(model.kpis.medicalDepartmentAllocated)], ["Unallocated", formatMoney(model.kpis.medicalUnallocated)], ["Allocation source", model.kpis.medicalAllocationSource || "Not available"]]} /><Kpi label="Decision Status" value={model.kpis.decisionStatus.label} sub={`Internal control ${Math.round(model.kpis.internalControlScore)}/100`} color={model.kpis.decisionStatus.color} setTip={setTip} rows={[["Decision status", model.kpis.decisionStatus.label], ["Internal control index", `${Math.round(model.kpis.internalControlScore)}/100`], ["External certification score", 'No'], ["Top hotspot", topDept?.name || 'No data']]} /></section>{view === 'executive' && <ExecutiveView model={model} setTip={setTip} openDrill={openDrill} />}{view === 'incidents' && <IncidentView model={model} setTip={setTip} openDrill={openDrill} />}{view === 'leading' && <LeadingView model={model} setTip={setTip} openDrill={openDrill} />}{view === 'governance' && <GovernanceView model={model} setTip={setTip} openDrill={openDrill} />}<footer className="hse-v3-footer"><FooterMetric label="All Incident Rate / 1M" value={model.kpis.allIncidentRate == null ? 'N/A' : fixed(model.kpis.allIncidentRate, 2)} color="#ff5570" setTip={setTip} rows={[["Rate", model.kpis.allIncidentRate == null ? 'N/A' : fixed(model.kpis.allIncidentRate, 2)], ["Scope", model.rateScope.scope], ["Reason", model.rateScope.reason]]} /><FooterMetric label="Working Hours" value={model.rateScope.available ? compactNumber(model.kpis.workingHours) : 'N/A'} color="#45c8ff" setTip={setTip} /><FooterMetric label="Training Sessions" value={model.kpis.trainingSessions} color="#79e76b" setTip={setTip} onClick={() => openDrill('Training sessions', model.source.trainings)} /><FooterMetric label="Training Man-hours" value={fixed(model.kpis.trainingManHours, 1)} color="#79e76b" setTip={setTip} /><FooterMetric label="Observation Closure" value={closureText} color="#20d8d2" setTip={setTip} rows={[["All-report closure", closureText], ["Classified-only closure", `${fixed(model.kpis.observationClosureClassifiedRate, 1)}%`], ["Unclassified", model.kpis.observationUnclassified]]} /><FooterMetric label="Top Root Cause" value={(model.rootCausePareto[0]?.name || 'No data').replace('Employee Negligence (Unsafe Act)', 'Unsafe Act – Employee').replace('Employee Negligence (Not wearing PPEs)', 'PPE Non-compliance')} color="#a970ff" setTip={setTip} /><FooterMetric label="Data Completeness" value={`${fixed(model.dataQuality.score, 0)}%`} color={model.dataQuality.color} setTip={setTip} onClick={() => openDrill('Data-quality issues', model.dataQuality.issues)} /><FooterMetric label="Data Period / Keyboard" value={`${model.coverage.periodLabel} · ← →`} color="#f8c93a" setTip={setTip} rows={[["Data period", model.coverage.periodLabel], ["Current view", VIEW_LABELS[view]], ["Keys", '1–4 views · ← → switch · Space auto']]} /></footer><TooltipLayer tip={tip} /><DrillModal drill={drill} onClose={() => setDrill(null)} /></main>;
+  return <main className={`hse-v3 ${presentationMode ? 'is-presenting' : ''}`}><style>{CSS}</style><header className="hse-v3-header"><div className="hse-v3-glass hse-v3-brand"><span className="hse-v3-logo"><img src={LOGO} alt="LAUGFS Rubber" /></span><div style={{ minWidth: 0 }}><h1 className="hse-v3-title">HSE <b>EXECUTIVE</b> COMMAND CENTER</h1><span className="hse-v3-company">LAUGFS Corporation (Rubber) Limited</span><span className="hse-v3-site">Factory: Miriswaththa, Millewa, Horana, Sri Lanka · V0.3.2</span><span className="hse-v3-context">{model.coverage.summary}</span></div></div><div className="hse-v3-glass hse-v3-clock"><strong>{now.toLocaleDateString([], { day: '2-digit', month: 'short', year: 'numeric' })}</strong><b>{now.toLocaleTimeString()}</b><small><span>{presentationMode ? 'Live presentation' : 'Management dashboard'} · {period}</span><span>{model.coverage.periodLabel.replace(/^YTD\s*/i, '')}</span></small></div><div className="hse-v3-glass hse-v3-filters"><label><span>Year</span><select value={year} onChange={(event) => setYear(event.target.value)}><option value="All">All</option>{options.years.map((item) => <option key={item} value={item}>{item}</option>)}</select></label><label><span>Period</span><select value={period} onChange={(event) => setPeriod(event.target.value)}>{options.periods.map((item) => <option key={item}>{item}</option>)}</select></label><label><span>Department</span><select value={department} onChange={(event) => setDepartment(event.target.value)}><option>All Departments</option>{options.departments.map((item) => <option key={item}>{item}</option>)}</select></label></div></header><div className="hse-v3-toolbar"><div className="hse-v3-tabs">{VIEW_ORDER.map((item, index) => <button key={item} className={`hse-v3-tab ${view === item ? 'active' : ''}`} onClick={() => changeView(item)}>{index + 1}. {VIEW_LABELS[item]}</button>)}</div><div className="hse-v3-actions"><button className={`hse-v3-action ${autoRotate ? 'on' : ''}`} onClick={() => setAutoRotate((value) => !value)} title="Space toggles auto rotation in presentation mode">Auto {autoRotate && presentationMode ? `${seconds}s` : 'Off'}</button><button className="hse-v3-action" onClick={() => onNavigate?.('data-completion')}>Complete Data</button><button className="hse-v3-action" onClick={() => downloadSummary(model)}>Export Decision Pack</button><button className="hse-v3-action" onClick={() => window.print()}>Print / PDF</button>{onTogglePresentation && <button className="hse-v3-action primary" onClick={onTogglePresentation}>{presentationMode ? 'Exit Esc' : 'Full Screen Ctrl+F'}</button>}</div></div><section className="hse-v3-kpis"><Kpi label="Total Cases" value={model.kpis.totalCases} sub={`${model.kpis.firstAid} FA · ${model.kpis.medical} MTC`} color="#20d8d2" setTip={setTip} rows={[["Total cases", model.kpis.totalCases], ["First Aid", model.kpis.firstAid], ["Medical Treatment", model.kpis.medical], ["Recordable", model.kpis.recordable], ["Period", model.coverage.periodLabel]]} onClick={() => openDrill('All accident cases', model.source.accidents)} /><Kpi label="Recordable / TRIR" value={`${model.kpis.recordable} / ${rateText}`} sub={model.rateScope.available ? `${model.rateScope.scope} / 1M hrs` : 'N/A · exposure hours missing'} color="#a970ff" setTip={setTip} rows={[["Recordable cases", model.kpis.recordable], ["TRIR / 1M hrs", rateText], ["Rate scope", model.rateScope.scope], ["Reason", model.rateScope.reason]]} /><Kpi label="Approved LTI / LTIFR" value={`${model.kpis.ltiCases} / ${ltiRateText}`} sub="Explicit LTI classification only" color="#f8c93a" setTip={setTip} rows={[["Approved LTI cases", model.kpis.ltiCases], ["LTIFR / 1M hrs", ltiRateText], ["Lost hours (separate)", fixed(model.kpis.lostHours, 2)]]} /><Kpi label="Lost Hours" value={fixed(model.kpis.lostHours, 2)} sub={`Lost-hour rate ${model.kpis.lostHourRate == null ? 'N/A' : fixed(model.kpis.lostHourRate, 2)}`} color="#ff8a42" setTip={setTip} rows={[["Lost hours", fixed(model.kpis.lostHours, 2)], ["Lost-hour rate / 1M", model.kpis.lostHourRate == null ? 'N/A' : fixed(model.kpis.lostHourRate, 2)], ["Not used to infer LTI", 'Yes']]} /><Kpi label="Observations" value={compactNumber(model.kpis.observationReported)} sub={`${model.kpis.observationPending} pending · ${model.kpis.observationUnclassified} unclassified`} color="#20d8d2" setTip={setTip} onClick={() => openDrill('Near miss / unsafe summaries', model.source.nearMiss)} /><Kpi label="Open Incident CAPA" value={model.kpis.openCapa} sub={`${model.kpis.closedCapa} closed · ${fixed(model.kpis.targetDateCoverage, 0)}% due dates`} color={model.kpis.openCapa ? '#ff5570' : '#3ee9b3'} setTip={setTip} rows={[["Open incident CAPA", model.kpis.openCapa], ["Observation pending", model.kpis.observationPending], ["Monthly observation summary rows excluded", model.kpis.observationSummaryActions]]} onClick={() => openDrill('Incident corrective actions', model.source.incidentCapa)} /><Kpi label="Medical Cost" value={formatMoney(model.kpis.medicalCost, true)} sub={`${fixed(model.kpis.medicalAllocationRate, 1)}% department allocated`} color="#45c8ff" setTip={setTip} rows={[["Company total", formatMoney(model.kpis.medicalCost)], ["Department allocated", formatMoney(model.kpis.medicalDepartmentAllocated)], ["Unallocated", formatMoney(model.kpis.medicalUnallocated)], ["Allocation source", model.kpis.medicalAllocationSource || "Not available"]]} /><Kpi label="Decision Status" value={model.kpis.decisionStatus.label} sub={`Internal control ${Math.round(model.kpis.internalControlScore)}/100`} color={model.kpis.decisionStatus.color} setTip={setTip} rows={[["Decision status", model.kpis.decisionStatus.label], ["Internal control index", `${Math.round(model.kpis.internalControlScore)}/100`], ["External certification score", 'No'], ["Top hotspot", topDept?.name || 'No data']]} /></section>{view === 'executive' && <ExecutiveView model={model} setTip={setTip} openDrill={openDrill} />}{view === 'incidents' && <IncidentView model={model} setTip={setTip} openDrill={openDrill} />}{view === 'leading' && <LeadingView model={model} setTip={setTip} openDrill={openDrill} />}{view === 'governance' && <GovernanceView model={model} setTip={setTip} openDrill={openDrill} />}<footer className="hse-v3-footer"><FooterMetric label="All Incident Rate / 1M" value={model.kpis.allIncidentRate == null ? 'N/A' : fixed(model.kpis.allIncidentRate, 2)} color="#ff5570" setTip={setTip} rows={[["Rate", model.kpis.allIncidentRate == null ? 'N/A' : fixed(model.kpis.allIncidentRate, 2)], ["Scope", model.rateScope.scope], ["Reason", model.rateScope.reason]]} /><FooterMetric label="Working Hours" value={model.rateScope.available ? compactNumber(model.kpis.workingHours) : 'N/A'} color="#45c8ff" setTip={setTip} /><FooterMetric label="Training Sessions" value={model.kpis.trainingSessions} color="#79e76b" setTip={setTip} onClick={() => openDrill('Training sessions', model.source.trainings)} /><FooterMetric label="Training Man-hours" value={fixed(model.kpis.trainingManHours, 1)} color="#79e76b" setTip={setTip} /><FooterMetric label="Observation Closure" value={closureText} color="#20d8d2" setTip={setTip} rows={[["All-report closure", closureText], ["Classified-only closure", `${fixed(model.kpis.observationClosureClassifiedRate, 1)}%`], ["Unclassified", model.kpis.observationUnclassified]]} /><FooterMetric label="Top Root Cause" value={(model.rootCausePareto[0]?.name || 'No data').replace('Employee Negligence (Unsafe Act)', 'Unsafe Act – Employee').replace('Employee Negligence (Not wearing PPEs)', 'PPE Non-compliance')} color="#a970ff" setTip={setTip} /><FooterMetric label="Data Completeness" value={`${fixed(model.dataQuality.score, 0)}%`} color={model.dataQuality.color} setTip={setTip} onClick={() => openDrill('Data-quality issues', model.dataQuality.issues)} /><FooterMetric label="Data Period / Keyboard" value={`${model.coverage.periodLabel} · ← →`} color="#f8c93a" setTip={setTip} rows={[["Data period", model.coverage.periodLabel], ["Current view", VIEW_LABELS[view]], ["Keys", '1–4 views · ← → switch · Space auto']]} /></footer><TooltipLayer tip={tip} /><DrillModal drill={drill} onClose={() => setDrill(null)} /></main>;
 
 }
 

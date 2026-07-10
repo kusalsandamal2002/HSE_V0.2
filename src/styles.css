@@ -1181,3 +1181,867 @@ body {
   }
 }
 /* === END HSE PRO MAX DISPLAY PATCH === */
+
+/* HSE V0.3.3 PRO SIDEBAR BRAND START */
+
+.app-frame {
+  grid-template-columns: 242px minmax(0, 1fr);
+}
+
+.sidebar {
+  padding: 12px 10px 16px;
+  gap: 10px;
+}
+
+.pro-brand-block {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  padding: 12px;
+  margin: 0 0 4px;
+  border: 1px solid rgba(45, 212, 191, 0.22);
+  border-radius: 18px;
+  background:
+    radial-gradient(circle at 85% 12%, rgba(45, 212, 191, 0.16), transparent 34%),
+    linear-gradient(145deg, rgba(13, 36, 57, 0.98), rgba(4, 16, 31, 0.98));
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  overflow: hidden;
+}
+
+.pro-brand-block::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 14px;
+  right: 14px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent, #2dd4bf, #38bdf8, transparent);
+  opacity: 0.95;
+}
+
+.pro-brand-block::after {
+  content: "";
+  position: absolute;
+  width: 86px;
+  height: 86px;
+  right: -44px;
+  bottom: -48px;
+  border-radius: 50%;
+  border: 1px solid rgba(56, 189, 248, 0.18);
+  box-shadow: 0 0 28px rgba(45, 212, 191, 0.12);
+  pointer-events: none;
+}
+
+.pro-brand-logo {
+  width: 100%;
+  height: 58px;
+  padding: 8px 14px;
+  display: grid;
+  place-items: center;
+  border-radius: 13px;
+  background: linear-gradient(180deg, #ffffff, #f3f7fb);
+  border: 1px solid rgba(255, 255, 255, 0.88);
+  box-shadow:
+    0 8px 20px rgba(0, 0, 0, 0.22),
+    inset 0 0 0 1px rgba(9, 30, 66, 0.04);
+}
+
+.pro-brand-logo img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  max-width: 154px;
+  object-fit: contain;
+}
+
+.pro-brand-copy {
+  min-width: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.pro-brand-eyebrow {
+  display: block;
+  margin-bottom: 5px;
+  color: #5eead4 !important;
+  font-size: 8px !important;
+  line-height: 1;
+  font-weight: 900;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.pro-brand-company {
+  display: grid;
+  gap: 1px;
+  margin: 0 !important;
+  color: #ffffff;
+  font-size: 17px !important;
+  line-height: 1.03;
+  font-weight: 900;
+  letter-spacing: -0.025em !important;
+}
+
+.pro-brand-company span {
+  color: inherit !important;
+  font-size: inherit !important;
+  line-height: inherit;
+}
+
+.pro-brand-system {
+  margin: 6px 0 9px;
+  color: #b7c9dc;
+  font-size: 9px;
+  line-height: 1.15;
+  font-weight: 750;
+}
+
+.pro-brand-meta {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 7px;
+  min-width: 0;
+}
+
+.pro-brand-meta span {
+  min-width: 0;
+  color: #8ea6bd !important;
+  font-size: 8px !important;
+  line-height: 1;
+  font-weight: 800;
+  overflow: hidden;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.pro-brand-meta b {
+  flex: 0 0 auto;
+  padding: 4px 7px;
+  border: 1px solid rgba(45, 212, 191, 0.28);
+  border-radius: 999px;
+  background: rgba(45, 212, 191, 0.11);
+  color: #5eead4;
+  font-size: 8px;
+  line-height: 1;
+  font-weight: 950;
+  letter-spacing: 0.04em;
+}
+
+.pro-brand-block:hover {
+  border-color: rgba(45, 212, 191, 0.40);
+  transform: translateY(-1px);
+  box-shadow:
+    0 17px 38px rgba(0, 0, 0, 0.30),
+    0 0 24px rgba(45, 212, 191, 0.06);
+}
+
+.pro-brand-block {
+  transition:
+    transform 160ms ease,
+    border-color 160ms ease,
+    box-shadow 160ms ease;
+}
+
+@media (max-width: 1280px) {
+  .app-frame {
+    grid-template-columns: 228px minmax(0, 1fr);
+  }
+
+  .pro-brand-block {
+    padding: 10px;
+  }
+
+  .pro-brand-logo {
+    height: 52px;
+  }
+
+  .pro-brand-company {
+    font-size: 15px !important;
+  }
+
+  .pro-brand-system {
+    font-size: 8px;
+  }
+}
+
+/* HSE V0.3.3 PRO SIDEBAR BRAND END */
+
+/* HSE V0.3.3 SIDEBAR BRAND RECOVERY START */
+
+/* Keep the brand card fully visible even when the sidebar scrolls. */
+.sidebar {
+  overflow-y: auto !important;
+  align-items: stretch !important;
+}
+
+.sidebar > .brand-block.pro-brand-block {
+  position: sticky !important;
+  top: 0 !important;
+  z-index: 50 !important;
+
+  display: flex !important;
+  flex-direction: column !important;
+  align-items: stretch !important;
+  justify-content: flex-start !important;
+
+  width: 100% !important;
+  height: auto !important;
+  min-height: 170px !important;
+  max-height: none !important;
+  flex: 0 0 auto !important;
+  flex-shrink: 0 !important;
+
+  gap: 10px !important;
+  padding: 12px !important;
+  margin: 0 0 10px !important;
+
+  overflow: hidden !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+
+  border: 1px solid rgba(45, 212, 191, 0.32) !important;
+  border-radius: 18px !important;
+  background:
+    radial-gradient(circle at 88% 10%, rgba(45, 212, 191, 0.18), transparent 33%),
+    linear-gradient(145deg, #0c263b 0%, #061728 65%, #04101d 100%) !important;
+  box-shadow:
+    0 14px 32px rgba(0, 0, 0, 0.30),
+    inset 0 1px 0 rgba(255, 255, 255, 0.05) !important;
+}
+
+/* Prevent the old 38x38 brand-mark rule from collapsing the logo. */
+.sidebar > .brand-block.pro-brand-block > .brand-mark.pro-brand-logo {
+  display: grid !important;
+  place-items: center !important;
+
+  width: 100% !important;
+  min-width: 0 !important;
+  max-width: none !important;
+
+  height: 58px !important;
+  min-height: 58px !important;
+  max-height: 58px !important;
+  flex: 0 0 58px !important;
+
+  padding: 8px 14px !important;
+  margin: 0 !important;
+
+  border-radius: 13px !important;
+  border: 1px solid rgba(255,255,255,.92) !important;
+  background: linear-gradient(180deg, #ffffff 0%, #f2f6fa 100%) !important;
+  box-shadow:
+    0 8px 20px rgba(0,0,0,.22),
+    inset 0 0 0 1px rgba(9,30,66,.04) !important;
+
+  overflow: hidden !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.sidebar > .brand-block.pro-brand-block > .pro-brand-logo img {
+  display: block !important;
+  width: auto !important;
+  max-width: 160px !important;
+  height: 100% !important;
+  max-height: 42px !important;
+  object-fit: contain !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.sidebar > .brand-block.pro-brand-block > .pro-brand-copy {
+  display: block !important;
+  width: 100% !important;
+  min-width: 0 !important;
+  min-height: 78px !important;
+  height: auto !important;
+
+  overflow: visible !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.sidebar .pro-brand-eyebrow {
+  display: block !important;
+  margin: 0 0 5px !important;
+  color: #5eead4 !important;
+  font-size: 8px !important;
+  line-height: 1 !important;
+  font-weight: 900 !important;
+  letter-spacing: .13em !important;
+  text-transform: uppercase !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.sidebar .pro-brand-company {
+  display: grid !important;
+  gap: 1px !important;
+  margin: 0 !important;
+  padding: 0 !important;
+
+  color: #ffffff !important;
+  font-size: 17px !important;
+  line-height: 1.03 !important;
+  font-weight: 900 !important;
+  letter-spacing: -.025em !important;
+
+  overflow: visible !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.sidebar .pro-brand-company > span {
+  display: block !important;
+  color: #ffffff !important;
+  font-size: inherit !important;
+  line-height: inherit !important;
+  white-space: nowrap !important;
+  overflow: visible !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.sidebar .pro-brand-system {
+  display: block !important;
+  margin: 6px 0 9px !important;
+  color: #b9cce0 !important;
+  font-size: 9px !important;
+  line-height: 1.15 !important;
+  font-weight: 750 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.sidebar .pro-brand-meta {
+  display: flex !important;
+  align-items: center !important;
+  justify-content: space-between !important;
+  gap: 7px !important;
+  min-width: 0 !important;
+  opacity: 1 !important;
+  visibility: visible !important;
+}
+
+.sidebar .pro-brand-meta > span {
+  display: block !important;
+  min-width: 0 !important;
+  color: #8ea6bd !important;
+  font-size: 8px !important;
+  line-height: 1 !important;
+  font-weight: 800 !important;
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.sidebar .pro-brand-meta > b {
+  display: inline-block !important;
+  flex: 0 0 auto !important;
+  padding: 4px 7px !important;
+  border: 1px solid rgba(45, 212, 191, 0.32) !important;
+  border-radius: 999px !important;
+  background: rgba(45, 212, 191, 0.12) !important;
+  color: #5eead4 !important;
+  font-size: 8px !important;
+  line-height: 1 !important;
+  font-weight: 950 !important;
+}
+
+/* Separate scrolling content from the fixed brand card visually. */
+.sidebar nav {
+  flex: 0 0 auto !important;
+  min-height: 0 !important;
+}
+
+@media (max-width: 1280px) {
+  .sidebar > .brand-block.pro-brand-block {
+    min-height: 158px !important;
+    padding: 10px !important;
+  }
+
+  .sidebar > .brand-block.pro-brand-block > .brand-mark.pro-brand-logo {
+    height: 52px !important;
+    min-height: 52px !important;
+    max-height: 52px !important;
+    flex-basis: 52px !important;
+  }
+
+  .sidebar .pro-brand-company {
+    font-size: 15px !important;
+  }
+}
+
+/* HSE V0.3.3 SIDEBAR BRAND RECOVERY END */
+
+/* HSE V0.3.3 SMART EXCEL IMPORT UI START */
+
+.smart-import-page {
+  background:
+    radial-gradient(circle at 78% 0%, rgba(0, 179, 204, .08), transparent 24%),
+    linear-gradient(180deg, #eef4f8 0%, #e8eff5 100%);
+  min-height: 100vh;
+}
+
+.smart-import-dropzone {
+  position: relative;
+  min-height: 150px;
+  padding: 26px;
+  margin-bottom: 20px;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 18px;
+  border: 2px dashed #8bb6c8;
+  border-radius: 22px;
+  background: linear-gradient(135deg, #ffffff, #eefcff);
+  box-shadow: var(--shadow);
+  cursor: pointer;
+  transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease;
+}
+
+.smart-import-dropzone:hover,
+.smart-import-dropzone.dragging {
+  transform: translateY(-2px);
+  border-color: #00aebe;
+  box-shadow: 0 18px 42px rgba(5, 75, 92, .13);
+}
+
+.smart-import-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: linear-gradient(145deg, #0a7c70, #10b981);
+  color: #fff;
+  font-weight: 950;
+  letter-spacing: .04em;
+  box-shadow: 0 12px 25px rgba(16, 185, 129, .24);
+}
+
+.smart-import-dropzone h3 {
+  margin: 0;
+  font-size: 21px;
+}
+
+.smart-import-dropzone p {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-weight: 650;
+}
+
+.smart-import-local {
+  padding: 8px 11px;
+  border-radius: 999px;
+  background: #e6fff7;
+  color: #08745b;
+  border: 1px solid #b8f3df;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.smart-import-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 14px;
+  margin-bottom: 20px;
+}
+
+.smart-import-stat {
+  min-width: 0;
+  padding: 16px;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.smart-import-stat span,
+.smart-import-stat small {
+  display: block;
+}
+
+.smart-import-stat span {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 900;
+  text-transform: uppercase;
+}
+
+.smart-import-stat strong {
+  display: block;
+  margin: 6px 0 3px;
+  font-size: 24px;
+  line-height: 1.05;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.smart-import-stat small {
+  color: #64748b;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.smart-import-stat.tone-blue { border-left: 5px solid #2563eb; }
+.smart-import-stat.tone-green { border-left: 5px solid #10b981; }
+.smart-import-stat.tone-orange { border-left: 5px solid #f59e0b; }
+.smart-import-stat.tone-purple { border-left: 5px solid #8b5cf6; }
+.smart-import-stat.tone-red { border-left: 5px solid #ef4444; }
+
+.smart-import-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 340px;
+  gap: 20px;
+  align-items: start;
+}
+
+.smart-import-main,
+.smart-import-side {
+  display: grid;
+  gap: 18px;
+  min-width: 0;
+}
+
+.smart-import-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid var(--border);
+  border-radius: 20px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.smart-import-card h2 {
+  margin: 0;
+  font-size: 19px;
+}
+
+.smart-import-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  margin-bottom: 16px;
+}
+
+.smart-import-card-head p {
+  margin: 5px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+  font-weight: 650;
+}
+
+.smart-confidence {
+  display: inline-flex;
+  min-width: 55px;
+  justify-content: center;
+  padding: 6px 9px;
+  border-radius: 999px;
+  font-size: 11px;
+  font-weight: 950;
+}
+
+.smart-confidence.high { background: #e8fff5; color: #08745b; }
+.smart-confidence.medium { background: #fff7df; color: #9a6500; }
+.smart-confidence.low { background: #fff0f0; color: #b42318; }
+
+.smart-import-facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.smart-import-facts > div {
+  min-width: 0;
+  padding: 12px;
+  border-radius: 13px;
+  background: #f3f7fb;
+  border: 1px solid #e0e8f1;
+}
+
+.smart-import-facts span,
+.smart-import-facts strong {
+  display: block;
+}
+
+.smart-import-facts span {
+  color: var(--muted);
+  font-size: 10px;
+  font-weight: 850;
+  text-transform: uppercase;
+}
+
+.smart-import-facts strong {
+  margin-top: 4px;
+  font-size: 13px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.smart-import-warning-list,
+.smart-import-error-list {
+  margin-top: 15px;
+  padding: 13px 15px;
+  border-radius: 14px;
+}
+
+.smart-import-warning-list {
+  background: #fff8e7;
+  border: 1px solid #f7d890;
+  color: #815300;
+}
+
+.smart-import-error-list {
+  background: #fff0f0;
+  border: 1px solid #ffc9c9;
+  color: #9d1c1c;
+}
+
+.smart-import-warning-list h3,
+.smart-import-error-list h3 {
+  margin: 0 0 7px;
+  font-size: 13px;
+}
+
+.smart-import-warning-list p,
+.smart-import-error-list p {
+  margin: 4px 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.smart-import-table-wrap {
+  max-width: 100%;
+  overflow: auto;
+  border: 1px solid #e2e8f0;
+  border-radius: 14px;
+}
+
+.smart-import-table-wrap.preview {
+  max-height: 420px;
+}
+
+.smart-import-table {
+  width: 100%;
+  border-collapse: collapse;
+  min-width: 650px;
+}
+
+.smart-import-table th,
+.smart-import-table td {
+  padding: 11px 12px;
+  border-bottom: 1px solid #e7edf4;
+  text-align: left;
+  vertical-align: top;
+  font-size: 12px;
+}
+
+.smart-import-table th {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  background: #edf4fa;
+  color: #42536a;
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+}
+
+.smart-import-table tbody tr:hover {
+  background: #f7fbfe;
+}
+
+.smart-import-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.smart-import-tabs button {
+  border: 1px solid #d2dde8;
+  border-radius: 999px;
+  padding: 8px 11px;
+  background: #f7fafc;
+  color: #43536a;
+  cursor: pointer;
+  font-size: 11px;
+  font-weight: 850;
+}
+
+.smart-import-tabs button.active {
+  background: #08213a;
+  border-color: #08213a;
+  color: #fff;
+}
+
+.smart-import-tabs b {
+  margin-left: 5px;
+  color: #20c6bd;
+}
+
+.smart-row-status {
+  display: inline-flex;
+  padding: 5px 7px;
+  border-radius: 999px;
+  font-size: 9px;
+  font-weight: 950;
+  white-space: nowrap;
+}
+
+.smart-row-status.verified { background: #e8fff5; color: #08745b; }
+.smart-row-status.review { background: #fff3df; color: #995e00; }
+
+.smart-import-check {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px;
+  margin: 14px 0;
+  border: 1px solid #e1e9f2;
+  border-radius: 14px;
+  background: #f8fbfd;
+}
+
+.smart-import-check input {
+  width: auto;
+  margin-top: 3px;
+}
+
+.smart-import-check span,
+.smart-import-check strong,
+.smart-import-check small {
+  display: block;
+}
+
+.smart-import-check small {
+  margin-top: 3px;
+  color: var(--muted);
+}
+
+.smart-import-count-list {
+  display: grid;
+  gap: 7px;
+  margin-bottom: 14px;
+}
+
+.smart-import-count-list > div {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 9px 10px;
+  border-radius: 10px;
+  background: #f2f6fa;
+  font-size: 12px;
+  font-weight: 750;
+}
+
+.smart-import-count-list strong {
+  color: #057d77;
+}
+
+.smart-import-submit {
+  width: 100%;
+}
+
+.smart-import-safety {
+  margin: 12px 0 0;
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.45;
+}
+
+.smart-import-controls {
+  margin: 14px 0 0;
+  padding-left: 19px;
+  color: #43536a;
+}
+
+.smart-import-controls li {
+  margin: 7px 0;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.smart-import-history {
+  display: grid;
+  gap: 10px;
+  margin-top: 13px;
+}
+
+.smart-import-history > div {
+  padding: 11px;
+  border-radius: 12px;
+  background: #f4f8fb;
+  border: 1px solid #e2eaf2;
+}
+
+.smart-import-history strong,
+.smart-import-history span,
+.smart-import-history small {
+  display: block;
+}
+
+.smart-import-history strong {
+  font-size: 12px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.smart-import-history span,
+.smart-import-history small {
+  margin-top: 3px;
+  color: var(--muted);
+  font-size: 10px;
+}
+
+@media (max-width: 1200px) {
+  .smart-import-stats {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .smart-import-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .smart-import-side {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .smart-import-side .sticky-panel {
+    position: static;
+  }
+}
+
+@media (max-width: 760px) {
+  .smart-import-dropzone {
+    grid-template-columns: 1fr;
+    text-align: center;
+  }
+
+  .smart-import-icon {
+    margin: 0 auto;
+  }
+
+  .smart-import-stats,
+  .smart-import-side,
+  .smart-import-facts {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* HSE V0.3.3 SMART EXCEL IMPORT UI END */

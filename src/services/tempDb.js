@@ -392,3 +392,255 @@ export function getDbSummary() {
     medicalExpenses: (db.medicalExpenses || []).length
   };
 }
+
+/* HSE V0.3.3 SMART EXCEL IMPORT DB EXTENSION START */
+
+function excelNaturalKey(tableName, record, options = {}) {
+  const clean = (value) => String(value ?? '').trim().toLowerCase().replace(/\s+/g, ' ');
+  if (!options.ignoreSource && record?.sourceImportKey) return clean(record.sourceImportKey);
+
+  if (tableName === 'accidents') {
+    return [
+      clean(record.accidentDate || record.incidentDate || record.date),
+      clean(record.employeeNo || record.empNo || record.employeeName),
+      clean(record.accidentDescription || record.incidentDescription || record.accidents)
+    ].join('|');
+  }
+
+  if (tableName === 'trainings') {
+    return [
+      clean(record.trainingDate || record.date),
+      clean(record.trainingTopic || record.training)
+    ].join('|');
+  }
+
+  if (tableName === 'esgMetrics') {
+    return [
+      clean(record.metricName),
+      clean(record.year),
+      clean(record.period || record.month),
+      clean(record.location),
+      clean(record.concernCategory)
+    ].join('|');
+  }
+
+  if (tableName === 'correctiveActions') {
+    return [
+      clean(record.sourceRecordId || record.caseId),
+      clean(record.actionDescription)
+    ].join('|');
+  }
+
+  if (tableName === 'medicalExpenses') {
+    return [
+      clean(record.year),
+      clean(record.month || record.period),
+      clean(record.department),
+      clean(record.expenseScope)
+    ].join('|');
+  }
+
+  return clean(record.id || record.actionId || record.metricId || record.trainingId || record.caseId || record.expenseId);
+}
+
+function mergeImportedRecord(existing, incoming) {
+  const protectedIdentity = {
+    id: existing.id,
+    createdAt: existing.createdAt
+  };
+  const next = { ...existing };
+
+  Object.entries(incoming || {}).forEach(([key, value]) => {
+    const sourceMetadata = key.startsWith('source') || key.startsWith('import');
+    const isMeaningful = value !== undefined && value !== null && value !== '';
+
+    if (sourceMetadata || isMeaningful) next[key] = value;
+  });
+
+  return {
+    ...next,
+    ...protectedIdentity,
+    updatedAt: new Date().toISOString()
+  };
+}
+
+export function getExcelImportHistory() {
+  const db = loadDb();
+  return Array.isArray(db.excelImportHistory) ? db.excelImportHistory : [];
+}
+
+export function commitSmartExcelImport(analysis, options = {}) {
+  if (!analysis || typeof analysis !== 'object') throw new Error('Invalid Excel analysis.');
+  if (Array.isArray(analysis.errors) && analysis.errors.length) {
+    throw new Error('The analysed workbook contains blocking errors.');
+  }
+
+  const db = loadDb();
+  db.excelImportHistory = Array.isArray(db.excelImportHistory) ? db.excelImportHistory : [];
+
+  const duplicate = db.excelImportHistory.find(
+    (item) => item.fileHash === analysis.fileHash && item.status === 'Completed'
+  );
+  if (duplicate && !options.force) {
+    throw new Error(`This exact file was already imported on ${new Date(duplicate.importedAt).toLocaleString()}.`);
+  }
+
+  const allowedTables = [
+    'accidents',
+    'trainings',
+    'esgMetrics',
+    'correctiveActions',
+    'nearMiss',
+    'workingHours',
+    'medicalExpenses'
+  ];
+
+  const incomingByTable = options.records || analysis.records || {};
+  const rollback = {};
+  const summaryByTable = {};
+  let added = 0;
+  let updated = 0;
+  let skipped = 0;
+
+  allowedTables.forEach((tableName) => {
+    const incoming = Array.isArray(incomingByTable[tableName]) ? incomingByTable[tableName] : [];
+    if (!incoming.length) return;
+
+    const current = Array.isArray(db[tableName]) ? [...db[tableName]] : [];
+    const before = [];
+    const insertedIds = [];
+    let tableAdded = 0;
+    let tableUpdated = 0;
+    let tableSkipped = 0;
+
+    incoming.forEach((rawRecord) => {
+      const incomingRecord = normalizeRecord(tableName, rawRecord);
+      const sourceKeyValue = String(incomingRecord.sourceImportKey || '').trim().toLowerCase();
+      const naturalKeyValue = excelNaturalKey(tableName, incomingRecord, { ignoreSource: true });
+      const index = current.findIndex((record) => {
+        const existingSourceKey = String(record.sourceImportKey || '').trim().toLowerCase();
+        const existingNaturalKey = excelNaturalKey(tableName, record, { ignoreSource: true });
+        return (sourceKeyValue && existingSourceKey === sourceKeyValue)
+          || (naturalKeyValue && existingNaturalKey === naturalKeyValue);
+      });
+
+      if (index >= 0) {
+        const merged = normalizeRecord(tableName, mergeImportedRecord(current[index], incomingRecord));
+        const beforeJson = JSON.stringify(current[index]);
+        const afterJson = JSON.stringify(merged);
+
+        if (beforeJson === afterJson) {
+          skipped += 1;
+          tableSkipped += 1;
+          return;
+        }
+
+        before.push(JSON.parse(beforeJson));
+        current[index] = merged;
+        updated += 1;
+        tableUpdated += 1;
+      } else {
+        const now = new Date().toISOString();
+        const prepared = normalizeRecord(tableName, {
+          ...incomingRecord,
+          id: incomingRecord.id || `${tableName}_excel_${Date.now()}_${Math.random().toString(16).slice(2)}`,
+          createdAt: incomingRecord.createdAt || now,
+          updatedAt: now
+        });
+
+        current.unshift(prepared);
+        insertedIds.push(prepared.id);
+        added += 1;
+        tableAdded += 1;
+      }
+    });
+
+    db[tableName] = current;
+    rollback[tableName] = { before, insertedIds };
+    summaryByTable[tableName] = {
+      detected: incoming.length,
+      added: tableAdded,
+      updated: tableUpdated,
+      skipped: tableSkipped
+    };
+  });
+
+  const importId = `excel_import_${Date.now()}_${Math.random().toString(16).slice(2)}`;
+  const historyEntry = {
+    id: importId,
+    status: 'Completed',
+    importedAt: new Date().toISOString(),
+    fileName: analysis.fileName,
+    fileHash: analysis.fileHash,
+    fileSize: analysis.fileSize,
+    detectedType: analysis.detectedType,
+    detectionConfidence: analysis.detectionConfidence,
+    workbookProfile: analysis.workbookProfile,
+    signature: analysis.signature,
+    sheetNames: analysis.sheetNames,
+    mappings: analysis.mappings,
+    diagnostics: analysis.diagnostics,
+    warnings: analysis.warnings,
+    reviewRowsExcluded: !options.includeReviewRows,
+    summaryByTable,
+    added,
+    updated,
+    skipped,
+    rollback
+  };
+
+  db.excelImportHistory = [historyEntry, ...db.excelImportHistory].slice(0, 50);
+  appendAudit(db, 'EXCEL_IMPORT', 'multiple', importId, {
+    fileName: analysis.fileName,
+    fileHash: analysis.fileHash,
+    detectedType: analysis.detectedType,
+    added,
+    updated,
+    skipped
+  });
+
+  saveDb(db);
+  return { id: importId, added, updated, skipped, summaryByTable };
+}
+
+export function rollbackSmartExcelImport(importId) {
+  const db = loadDb();
+  const history = Array.isArray(db.excelImportHistory) ? db.excelImportHistory : [];
+  const entry = history.find((item) => item.id === importId);
+  if (!entry) throw new Error('Import history entry was not found.');
+  if (entry.status === 'Rolled Back') throw new Error('This import was already rolled back.');
+
+  let restored = 0;
+  let removed = 0;
+
+  Object.entries(entry.rollback || {}).forEach(([tableName, rollback]) => {
+    let current = Array.isArray(db[tableName]) ? [...db[tableName]] : [];
+    const inserted = new Set(rollback.insertedIds || []);
+
+    const beforeRemove = current.length;
+    current = current.filter((record) => !inserted.has(record.id));
+    removed += beforeRemove - current.length;
+
+    (rollback.before || []).forEach((record) => {
+      const index = current.findIndex((item) => item.id === record.id);
+      if (index >= 0) current[index] = record;
+      else current.unshift(record);
+      restored += 1;
+    });
+
+    db[tableName] = current;
+  });
+
+  entry.status = 'Rolled Back';
+  entry.rolledBackAt = new Date().toISOString();
+  appendAudit(db, 'EXCEL_IMPORT_ROLLBACK', 'multiple', importId, {
+    fileName: entry.fileName,
+    restored,
+    removed
+  });
+
+  saveDb(db);
+  return { restored, removed };
+}
+
+/* HSE V0.3.3 SMART EXCEL IMPORT DB EXTENSION END */

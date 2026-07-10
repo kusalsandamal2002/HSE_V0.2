@@ -2,6 +2,7 @@ import { useMemo, useState, useEffect, useCallback } from 'react';
 import AccidentEntry from './pages/AccidentEntry.jsx';
 import TrainingEntry from './pages/TrainingEntry.jsx';
 import ESGMetricsEntry from './pages/ESGMetricsEntry.jsx';
+import SmartExcelImport from './pages/SmartExcelImport.jsx';
 import AnalyticsHub from './pages/AnalyticsHub.jsx';
 import HSEDashboard from './pages/HSEDashboard.jsx';
 import ESGDashboard from './pages/ESGDashboard.jsx';
@@ -15,6 +16,7 @@ import NearMissEntry from './pages/NearMissEntry.jsx';
 import WorkingHoursEntry from './pages/WorkingHoursEntry.jsx';
 import MedicalExpenseEntry from './pages/MedicalExpenseEntry.jsx';
 import DataCompletionCenter from './pages/DataCompletionCenter.jsx';
+import AboutPage from './pages/AboutPage.jsx';
 import DisplayHSE from './pages/display/DisplayHSE.jsx';
 import DisplayESG from './pages/display/DisplayESG.jsx';
 import ErrorBoundary from './components/ErrorBoundary.jsx';
@@ -36,6 +38,7 @@ const navGroups = [
     { id: 'accident-entry', label: 'Accident Entry' },
     { id: 'training-entry', label: 'Training Entry' },
     { id: 'esg-entry', label: 'ESG Metrics Entry' },
+    { id: 'smart-excel-import', label: 'Smart Excel Import' },
     { id: 'corrective-action-entry', label: 'Corrective Action Entry' },
     { id: 'near-miss-entry', label: 'Near Miss / Unsafe Entry' },
     { id: 'working-hours-entry', label: 'Working Hours Entry' },
@@ -215,6 +218,7 @@ export default function App() {
     'accident-entry': <AccidentEntry onSaved={handleChanged} />,
     'training-entry': <TrainingEntry onSaved={handleChanged} />,
     'esg-entry': <ESGMetricsEntry onSaved={handleChanged} />,
+    'smart-excel-import': <SmartExcelImport onChanged={handleChanged} />,
     'corrective-action-entry': <CorrectiveActionEntry onSaved={handleChanged} />,
     'near-miss-entry': <NearMissEntry onSaved={handleChanged} />,
     'working-hours-entry': <WorkingHoursEntry onSaved={handleChanged} />,
@@ -231,15 +235,33 @@ export default function App() {
     'user-management': <UserManagement />,
     'role-permissions': <RolePermissions />,
     'data-completion': <DataCompletionCenter onChanged={handleChanged} onNavigate={navigateTo} />,
+    'about': <AboutPage />,
     settings: <SettingsPage onChanged={handleChanged} />
   };
 
   return (
     <div className={`app-frame ${isDisplayPage ? 'display-page-active' : ''} ${presentationMode ? 'presentation-mode' : ''}`}>
       <aside className="sidebar">
-        <div className="brand-block">
-          <div className="brand-mark"><img src="/assets/laugfs-rubber-logo.webp" alt="LAUGFS" /></div>
-          <div><h2>{stats.appName}</h2><span>HSE & ESG System</span></div>
+        <div className="brand-block pro-brand-block">
+          <div className="brand-mark pro-brand-logo">
+            <img src="/assets/laugfs-rubber-logo.webp" alt="LAUGFS Rubber" />
+          </div>
+
+          <div className="pro-brand-copy">
+            <span className="pro-brand-eyebrow">Factory Management System</span>
+
+            <h2 className="pro-brand-company">
+              <span>LAUGFS Corporation</span>
+              <span>(Rubber) Limited</span>
+            </h2>
+
+            <p className="pro-brand-system">HSE &amp; ESG Management System</p>
+
+            <div className="pro-brand-meta">
+              <span>Miriswaththa Factory</span>
+              <b>V0.3.3</b>
+            </div>
+          </div>
         </div>
         <nav>
           {filteredNavGroups.map((group) => (
@@ -249,8 +271,23 @@ export default function App() {
             </div>
           ))}
         </nav>
+        <div
+          className="sidebar-about-section"
+          style={{
+            padding: '8px 12px 0',
+            borderTop: '1px solid rgba(148,163,184,.15)'
+          }}
+        >
+          <button
+            className={`nav-item ${activePage === 'about' ? 'active' : ''}`}
+            onClick={() => navigateTo('about')}
+            style={{ width: '100%' }}
+          >
+            <span>About</span>
+          </button>
+        </div>
         <div className="sidebar-user-panel">
-          <span className="sidebar-app-version">HSE V0.3.2</span>
+          <span className="sidebar-app-version">HSE V0.3.3</span>
           <div className="sidebar-user-name">{currentUser?.fullName || currentUser?.username || 'User'}</div>
           <div className="sidebar-user-role">{currentUser?.role?.name || currentUser?.role || 'Viewer'}</div>
           <button className="sidebar-logout-btn" onClick={handleLogout}>Logout</button>

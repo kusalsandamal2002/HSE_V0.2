@@ -1,6 +1,6 @@
 {
   "name": "hse-v0-3",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Professional factory HSE and ESG desktop application with top-management decision dashboard",
   "main": "main.js",
   "private": true,
@@ -15,7 +15,8 @@
     "react": "^19.2.7",
     "react-dom": "^19.2.7",
     "react-is": "^19.2.7",
-    "recharts": "^3.9.2"
+    "recharts": "^3.9.2",
+    "xlsx": "https://cdn.sheetjs.com/xlsx-0.20.3/xlsx-0.20.3.tgz"
   },
   "build": {
     "appId": "com.kusal.hse.v032",
